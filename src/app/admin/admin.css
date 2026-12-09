@@ -1,0 +1,2686 @@
+/*
+ * The admin panel's design system.
+ *
+ * Every value below is taken from the public site — `src/app/globals.css` is
+ * the single source of truth, and this file is its panel dialect. The Pure
+ * Blue palette, the ink ramp, the blue-tinted shadows, the 8/12/16/24 radius
+ * scale, pill buttons, circular icon affordances and the `b50`-on-brand chip
+ * are all carried over verbatim, so the panel reads as the same product as
+ * the public site rather than a generic dashboard bolted onto it.
+ *
+ * What is NOT inherited is density, and only density: the panel keeps a
+ * 13.5px base against the site's 16px, tabular numerals, and control heights
+ * sized for a table rather than a landing page. Those are layout decisions,
+ * not brand ones — every colour, radius, shadow, weight and type idiom comes
+ * from the site.
+ *
+ * Everything is scoped under `.adm`, so none of it leaks into the public site.
+ */
+
+.adm {
+  /* ---- Surfaces — the site's canvas/card tokens -------------------------- */
+  /* `--canvas`, `--card` and `--card-tint` from `globals.css`. The blue-tinted
+     ground is the site's, and it is what makes the panel recognisably Medelis
+     the moment it loads. */
+  --adm-bg: #f4f7ff;
+  --adm-surface: #ffffff;
+  --adm-sunken: #f7faff;
+  --adm-canvas-deep: #e8effc;
+  /* The rail is `--color-brand-dark` — the exact navy the public footer is
+     painted in, and the only large dark surface the site actually ships. The
+     old near-black `#0F1729` was chosen to avoid the *brand blue* (`#0D47A1`
+     is too saturated to hold a 260px column); the footer navy is neither, and
+     it makes the rail and the site's footer read as one surface.
+     `--color-brand-deep` stays below as the login gradient's far end. */
+  --adm-nav: #082f6b;
+  /*
+   * The head of the rail's gradient, held flat down its top 60%.
+   * Client-specified, and the one value in this file that is not on the public
+   * site — a near-black teal-navy that `--color-brand-dark` resolves out of.
+   * Do not reuse it elsewhere.
+   */
+  --adm-nav-top: #061e29;
+
+  /* ---- Lines — the site's ink ramp --------------------------------------- */
+  /* `--ink100` for card hairlines and `--ink200` for control borders: the same
+     two weights the site draws with (`border-slate-100` on cards,
+     `border-slate-200` on inputs). */
+  --adm-line: #eaf0fb;
+  --adm-line-strong: #dce4f2;
+  --adm-line-nav: rgba(255, 255, 255, 0.1);
+
+  /* ---- Text — the site's ink ramp, unchanged ----------------------------- */
+  --adm-fg: #0f1b2d;
+  --adm-fg-2: #33425c;
+  --adm-fg-3: #4a5b75;
+  --adm-fg-4: #94a3bb;
+  /* On the dark rail, the opacities the public footer uses on its own navy. */
+  --adm-on-nav: #ffffff;
+  --adm-on-nav-2: rgba(255, 255, 255, 0.8);
+  --adm-on-nav-3: rgba(255, 255, 255, 0.55);
+  /* `--b300`. The rail is dark enough that a brand-blue focus ring vanishes on
+     it, so the light end of the same ramp carries the accent instead. */
+  --adm-nav-accent: #90caf9;
+
+  /* ---- Brand — the site's Pure Blue ramp --------------------------------- */
+  --adm-brand: #0d47a1; /* --b900 / --color-brand-primary */
+  --adm-brand-hover: #1565c0; /* --color-brand-primary-hover */
+  --adm-brand-accent: #1976d2; /* --color-brand-accent */
+  --adm-brand-soft: #e3f2fd; /* --b50 / --color-brand-accent-light */
+  --adm-brand-line: #bbdefb; /* --b100 */
+  /* The site's form focus ring, exactly: `ring-2 ring-accent/20`. */
+  --adm-ring: rgba(25, 118, 210, 0.2);
+  /* Neutral hover wash — `--ink100`, the lightest step of the site's ramp. */
+  --adm-hover: #eaf0fb;
+
+  /* ---- Status ------------------------------------------------------------
+   * The one thing the marketing palette has no answer for: a catalogue page
+   * never has to say "draft" or "delete". These stay semantic, but `info` is
+   * the brand blue rather than a second, competing one.
+   */
+  --adm-ok: #067647;
+  --adm-ok-bg: #ecfdf3;
+  --adm-ok-line: #abefc6;
+  --adm-warn: #b54708;
+  --adm-warn-bg: #fffaeb;
+  --adm-warn-line: #fedf89;
+  --adm-danger: #b42318;
+  --adm-danger-bg: #fef3f2;
+  --adm-danger-line: #fecdca;
+  --adm-ring-danger: rgba(180, 35, 24, 0.14);
+  --adm-info: #0d47a1;
+  --adm-info-bg: #e3f2fd;
+  --adm-info-line: #bbdefb;
+
+  /* ---- Shape — the site's radius scale ----------------------------------- */
+  /* `--radius-sm/md/lg/xl` from `@theme`, plus the pill the site puts on every
+     button and every badge. */
+  --adm-r-xs: 6px;
+  --adm-r-sm: 10px;
+  --adm-r: 12px;
+  --adm-r-lg: 16px;
+  --adm-r-xl: 24px;
+  --adm-r-full: 999px;
+
+  /* ---- Shadows — the site's four-step ramp, blue-tinted ------------------ */
+  /*
+   * `--shadow-xs`, `--shadow-card`, `--shadow-hover` and `--shadow-float` from
+   * `@theme`, in that order. A grey shadow over a blue-tinted canvas reads as
+   * dirt; the site tints its own.
+   *
+   * Using all four is what stops the panel reading flat. `xs` is a hairline
+   * companion, `sm` is what a card actually rests on, `md` is where it goes on
+   * hover, `lg` is for things that float over the page.
+   */
+  --adm-shadow-xs: 0 1px 2px rgba(13, 71, 161, 0.05);
+  --adm-shadow-sm: 0 4px 20px rgba(13, 71, 161, 0.07), 0 1px 3px rgba(13, 71, 161, 0.04);
+  --adm-shadow-md: 0 16px 36px rgba(13, 71, 161, 0.16), 0 4px 12px rgba(13, 71, 161, 0.08);
+  --adm-shadow-lg: 0 20px 48px rgba(13, 71, 161, 0.18);
+  /* The site's `.card-lift` easing. Every lift and every surface change in the
+     panel uses it, so motion here feels like motion there. */
+  --adm-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  /* A brand-tinted row/hover wash. Grey hover on a blue canvas reads as dirt
+     for the same reason a grey shadow does. */
+  --adm-wash: rgba(25, 118, 210, 0.055);
+
+  /* ---- Layout ------------------------------------------------------------ */
+  --adm-sidebar: 260px;
+  --adm-topbar: 60px;
+  --adm-gutter: 16px;
+  /* The rail card's inset inside the shell. See `.adm-sidebar`. */
+  --adm-rail-inset: 12px;
+
+  /*
+   * The panel has exactly one ground, and this is it — the same `--canvas` the
+   * cards sit on. There is deliberately no second, darker surface behind the
+   * shell: a tinted mat around the frame read as an extra layer that nothing
+   * in the panel actually needed.
+   */
+  background: var(--adm-bg);
+  color: var(--adm-fg-3);
+  /* 13.5px, not the site's 16px: a panel shows more per screen and reads at
+     arm's length, not across a room. The one metric that is deliberately not
+     the site's. */
+  font-size: 13.5px;
+  line-height: 1.5;
+  /* Digits in a column must line up, everywhere, without opting in per table. */
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+}
+
+@media (min-width: 1024px) {
+  .adm {
+    --adm-gutter: 28px;
+  }
+}
+
+/* One focus ring for anything focusable that does not define its own. */
+.adm a:focus-visible,
+.adm summary:focus-visible,
+.adm [tabindex]:focus-visible {
+  outline: 2px solid var(--adm-brand);
+  outline-offset: 2px;
+  border-radius: var(--adm-r-xs);
+}
+
+.adm h1,
+.adm h2,
+.adm h3,
+.adm h4 {
+  color: var(--adm-fg);
+  /* The site sets no tracking on a heading — `globals.css` gives h1–h4 weight
+     700 and nothing else. Matched here rather than tightened. */
+  font-weight: 700;
+  margin: 0;
+}
+
+/* ---------------------------------------------------------------- structure */
+
+/*
+ * The app frame.
+ *
+ * It is a layout device, not a visible one: on desktop the frame — not the
+ * document — holds the viewport height, and the scrollport inside it does the
+ * scrolling. That is why the rail and the top row need no sticky trickery on
+ * desktop at all; they are simply the non-scrolling parts of a fixed-height
+ * box.
+ *
+ * It has no gutter, no radius and no shadow. It used to float on a tinted mat,
+ * which put a second surface behind a panel that only ever needed one. The
+ * rail keeps its own inset, so it still reads as a card.
+ *
+ * **Desktop only, deliberately.** Below `lg` every rule here is inert and the
+ * panel stays exactly what it was: full-bleed, page-scrolled, with the rail as
+ * a fixed drawer. That is the layout the 390px overflow guarantees were
+ * measured against, and there is nothing to gain by moving it.
+ *
+ * It also wraps only the panel, never `/admin/login` — the login screen is a
+ * sibling under `.adm` and paints its own full-height ground.
+ */
+.adm-frame {
+  display: flow-root;
+}
+
+@media (min-width: 1024px) {
+  .adm-frame {
+    height: 100vh;
+    overflow: hidden;
+  }
+}
+
+/*
+ * Every fill in this panel is flat.
+ *
+ * No gradient, no glow, no lit edge — depth comes from the shadow ramp, a
+ * hairline, and honest differences between the surface tokens. A gradient was
+ * tried across the whole panel and read as decoration on what is a working
+ * tool; solid colour plus real elevation carries the same hierarchy without
+ * it.
+ *
+ * There is exactly one exception, and it is client-specified: the rail's
+ * two-stop vertical blend (`.adm-sidebar`). Nothing else — the nav's
+ * scroll-edge cues, the last thing that wanted a fade, are hairline rules.
+ *
+ * Keep it that way.
+ */
+.adm-shell {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr;
+  background: var(--adm-bg);
+}
+
+@media (min-width: 1024px) {
+  .adm-shell {
+    grid-template-columns: var(--adm-sidebar) minmax(0, 1fr);
+    height: 100%;
+    min-height: 0;
+    /* Safe because the frame — not this box — is the scroll context. */
+    overflow: hidden;
+  }
+}
+
+/*
+ * The content column, and on desktop the panel's scrollport.
+ *
+ * `min-height: 0` is what lets a grid item shrink below its content so the
+ * overflow actually lands here instead of blowing the frame open.
+ */
+.adm-main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+@media (min-width: 1024px) {
+  .adm-main {
+    min-height: 0;
+    /* The column itself does not scroll — `.adm-scrollarea` inside it does, so
+       the scrollbar starts below the topbar instead of running up through it. */
+    overflow: hidden;
+  }
+}
+
+/*
+ * The scrollport proper.
+ *
+ * Splitting this out of `.adm-main` is what keeps the topbar a fixed region:
+ * with the bar inside the scroller its own scrollbar cut straight across it,
+ * which is not something a bar with a name and an avatar in it can survive.
+ */
+.adm-scrollarea {
+  display: flow-root;
+}
+
+@media (min-width: 1024px) {
+  .adm-scrollarea {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+}
+
+/*
+ * Positioning lives here rather than in Tailwind utilities on the component.
+ * Mixing the two put `.adm-sidebar { position: sticky }` in a specificity
+ * fight with a `fixed` utility, and sticky won — so on mobile the rail still
+ * occupied a full 100vh grid row while translated off-screen, pushing the
+ * whole page down by a viewport height.
+ *
+ * Mobile: an overlay drawer, out of the grid flow entirely.
+ * Desktop: a sticky column that scrolls independently of the content.
+ */
+.adm-sidebar {
+  /*
+   * The rail is the one surface in this panel that is not flat.
+   *
+   * Client-specified: `#061E29` holding flat down the top 60% of the column,
+   * then resolving into `--color-brand-dark` across the bottom 40%. It is a
+   * deliberate exception to the no-gradient rule in `.adm-shell` above — every
+   * other fill stays solid, and this one is not a licence to reintroduce them
+   * elsewhere.
+   *
+   * `background` first so the drawer still has a solid colour if the image is
+   * ever dropped.
+   */
+  background: var(--adm-nav);
+  background-image: linear-gradient(
+    180deg,
+    var(--adm-nav-top) 0%,
+    var(--adm-nav-top) 60%,
+    var(--adm-nav) 100%
+  );
+  /* A one-pixel highlight down the inside edge, so the rail has a lip rather
+     than dissolving into the canvas. */
+  box-shadow: 0 10px 30px -12px rgba(5, 26, 59, 0.5);
+  color: var(--adm-on-nav);
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: var(--adm-sidebar);
+  z-index: 40;
+  transform: translateX(-100%);
+  transition: transform 0.2s ease;
+}
+
+.adm-sidebar[data-open="true"] {
+  transform: translateX(0);
+}
+
+/*
+ * On desktop the rail stops being a full-height flush column and becomes a
+ * card floating inside the frame, inset on all four sides.
+ *
+ * It is a plain stretched grid item — no `sticky`, no `100vh`. The frame has a
+ * definite height, so the margin alone produces the inset and the card's own
+ * height. `min-height: 0` lets it shrink so `.adm-nav-wrap` scrolls instead of
+ * the card growing past the frame.
+ */
+@media (min-width: 1024px) {
+  .adm-sidebar {
+    position: static;
+    height: auto;
+    min-height: 0;
+    bottom: auto;
+    width: auto;
+    transform: none;
+    z-index: 1;
+    margin: var(--adm-rail-inset);
+    border-radius: var(--adm-r-lg);
+    overflow: hidden;
+  }
+}
+
+.adm-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 18px;
+  height: var(--adm-topbar);
+  border-bottom: 1px solid var(--adm-line-nav);
+  flex-shrink: 0;
+}
+
+.adm-brand-mark {
+  width: 30px;
+  height: 30px;
+  border-radius: var(--adm-r-sm);
+  /* `--color-brand-accent`, not `--b900`: the darker brand blue is too close to
+     the rail behind it to read as a separate tile. */
+  background: var(--adm-brand-accent);
+  background: var(--adm-brand);
+  color: var(--adm-on-nav);
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0;
+  flex-shrink: 0;
+}
+
+/*
+ * A scrolling region needs a scrollbar, but the platform default is a wide
+ * light-grey bar that looks broken against a dark rail. Thin, translucent, and
+ * only obvious on hover.
+ *
+ * Hiding it outright would be worse: a nav that can scroll must show that it
+ * can.
+ */
+.adm-scroll-dark {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(144, 202, 249, 0.34) transparent;
+}
+.adm-scroll-dark::-webkit-scrollbar {
+  width: 8px;
+}
+.adm-scroll-dark::-webkit-scrollbar-track {
+  background: transparent;
+}
+.adm-scroll-dark::-webkit-scrollbar-thumb {
+  background: rgba(144, 202, 249, 0.3);
+  border-radius: var(--adm-r-full);
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+.adm-scroll-dark:hover::-webkit-scrollbar-thumb {
+  background: rgba(144, 202, 249, 0.48);
+  background-clip: padding-box;
+}
+
+.adm-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--adm-brand-line) transparent;
+}
+.adm-scroll::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+.adm-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.adm-scroll::-webkit-scrollbar-thumb {
+  background: var(--adm-line-strong);
+  border-radius: var(--adm-r-full);
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+.adm-scroll:hover::-webkit-scrollbar-thumb {
+  background: var(--adm-brand-line);
+  background-clip: padding-box;
+}
+
+.adm-nav-wrap {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+}
+
+.adm-nav-wrap::before,
+.adm-nav-wrap::after {
+  content: "";
+  position: absolute;
+  left: 10px;
+  right: 12px;
+  /* A hairline rule, not a fade. Same signal, no gradient. */
+  height: 1px;
+  background: rgba(144, 202, 249, 0.28);
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.adm-nav-wrap::before {
+  top: 0;
+}
+
+.adm-nav-wrap::after {
+  bottom: 0;
+}
+
+/* Each fade only appears when there is actually something in that direction —
+   the component sets these from the nav's scroll position. */
+.adm-nav-wrap[data-overflow-top="true"]::before,
+.adm-nav-wrap[data-overflow-bottom="true"]::after {
+  opacity: 1;
+}
+
+.adm-nav {
+  flex: 1;
+  min-width: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 12px 10px 12px;
+}
+
+.adm-nav-group + .adm-nav-group {
+  margin-top: 13px;
+}
+
+/*
+ * Uppercase micro-labels are sans, bold and widely tracked — the site's own
+ * idiom (`text-xs font-bold uppercase tracking-widest` on every footer column
+ * heading and every `.pill`). Mono is reserved for data, per the house rule.
+ */
+.adm-nav-label {
+  padding: 0 8px 5px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--adm-on-nav-3);
+}
+
+.adm-nav-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.adm-nav-link,
+.adm-nav-soon {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 8px 6px 14px;
+  border-radius: var(--adm-r-sm);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--adm-on-nav-2);
+  transition:
+    background-color 0.14s ease,
+    box-shadow 0.14s ease,
+    color 0.14s ease;
+}
+
+.adm-nav-link:hover {
+  background: rgba(144, 202, 249, 0.1);
+  color: var(--adm-on-nav);
+}
+
+/* Keyboard users need to see where they are, and the rail is dark — the
+   default outline colour is nearly invisible on it. */
+.adm-nav-link:focus-visible {
+  outline: 2px solid var(--adm-nav-accent);
+  outline-offset: -2px;
+  color: var(--adm-on-nav);
+}
+
+/*
+ * Active state carries the brand, so where you are is unmistakable.
+ *
+ * A flat 10% white wash was not enough to find at a glance down a list of
+ * fourteen. This is a flat accent wash, a hairline ring, and a solid marker
+ * pinned to its leading edge.
+ *
+ * The marker is inside the link's own box rather than out at the rail edge on
+ * a negative offset: `.adm-nav` is an `overflow-y: auto` scroller, so anything
+ * poking out to the left of it would be clipped and could put a horizontal
+ * scrollbar inside the nav.
+ */
+.adm-nav-link[aria-current="page"] {
+  background: rgba(144, 202, 249, 0.16);
+  box-shadow: inset 0 0 0 1px rgba(144, 202, 249, 0.22);
+  color: var(--adm-on-nav);
+  font-weight: 700;
+}
+
+.adm-nav-link[aria-current="page"]::before {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 3px;
+  height: 15px;
+  border-radius: var(--adm-r-full);
+  background: var(--adm-nav-accent);
+}
+
+.adm-nav-link[aria-current="page"] .adm-nav-icon {
+  color: var(--adm-nav-accent);
+}
+
+.adm-nav-soon {
+  color: var(--adm-on-nav-3);
+  cursor: default;
+  justify-content: space-between;
+}
+
+.adm-nav-icon {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  color: var(--adm-on-nav-3);
+}
+
+.adm-nav-tag {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--adm-on-nav-3);
+  border: 1px solid var(--adm-line-nav);
+  border-radius: var(--adm-r-full);
+  padding: 1px 6px;
+  flex-shrink: 0;
+}
+
+.adm-nav-count {
+  margin-left: auto;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 10.5px;
+  color: var(--adm-nav-accent);
+  background: rgba(144, 202, 249, 0.14);
+  border-radius: var(--adm-r-full);
+  padding: 1px 6px;
+  flex-shrink: 0;
+}
+
+/* ---------------------------------------------------------------- rail cta */
+
+/*
+ * The card pinned to the foot of the rail.
+ *
+ * It takes the slot the account row used to hold — identity moved to the
+ * topbar, where the reference layout puts it and where there is room to show a
+ * name and an address rather than two truncated lines.
+ *
+ * Light-on-dark rather than another navy block: a `--b50` card is the one
+ * thing that reads as a distinct object against the rail, and it keeps the
+ * label at full contrast instead of the ~4:1 white-on-accent would give.
+ */
+.adm-rail-cta {
+  position: relative;
+  flex-shrink: 0;
+  margin: 20px 12px 12px;
+  padding: 15px 14px 14px;
+  border-radius: var(--adm-r);
+  background: var(--adm-brand-soft);
+  box-shadow: 0 8px 20px -10px rgba(5, 26, 59, 0.7);
+}
+
+.adm-rail-cta-title {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--adm-brand);
+}
+
+.adm-rail-cta-note {
+  display: block;
+  margin-top: 2px;
+  font-size: 11px;
+  line-height: 1.35;
+  color: var(--adm-fg-3);
+}
+
+/*
+ * The circular affordance straddling the card's top edge — the site's
+ * `CircularArrow`, which is how every call to action on the public site ends.
+ * It sits half outside the card, so the card cannot clip its own children.
+ */
+.adm-rail-cta-go {
+  position: absolute;
+  top: -15px;
+  right: 13px;
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border-radius: var(--adm-r-full);
+  background: var(--adm-surface);
+  color: var(--adm-brand);
+  box-shadow: 0 4px 12px -2px rgba(5, 26, 59, 0.55);
+  transition:
+    transform 0.22s var(--adm-ease),
+    background-color 0.14s ease,
+    color 0.14s ease;
+}
+
+.adm-rail-cta:hover .adm-rail-cta-go {
+  transform: translate(2px, -2px);
+  background: var(--adm-brand);
+  color: var(--adm-on-nav);
+}
+
+.adm-rail-cta:focus-within .adm-rail-cta-go {
+  outline: 2px solid var(--adm-brand);
+  outline-offset: 2px;
+}
+
+/* The whole card is the hit area; the anchor is stretched over it. */
+.adm-rail-cta-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+/*
+ * The mobile drawer's scrim. Same scrim the public site puts behind
+ * EnquiryModal and CartDrawer (`bg-slate-900/60 backdrop-blur-sm`), restated
+ * in the site's own ink900.
+ *
+ * `display` and `position` are here rather than in `lg:hidden fixed inset-0`
+ * utilities for the reason written up against `.adm-sidebar`: admin.css loads
+ * after the utilities, so a component class wins on a shared property.
+ */
+.adm-scrim {
+  display: block;
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  background: rgba(15, 27, 45, 0.6);
+  backdrop-filter: blur(4px);
+}
+
+@media (min-width: 1024px) {
+  .adm-scrim {
+    display: none;
+  }
+}
+
+/* ---------------------------------------------------------------- topbar */
+
+/*
+ * The bar itself spans the full width — its bottom border has to reach both
+ * edges — while its contents sit on the same centred measure as
+ * `.adm-content`, so the breadcrumb lines up with the page title beneath it
+ * instead of drifting left on a wide screen.
+ */
+/*
+ * The top row.
+ *
+ * Not a bar. The reference layout has no chrome up here at all — the page's
+ * own ground runs to the top edge and the identity simply sits at the far end
+ * of the first row. So this takes `--adm-bg`, carries no border and casts no
+ * shadow: it reads as the top of the page, not as a strip bolted above it.
+ *
+ * On desktop it is a fixed flex row outside the scrollport and needs no
+ * `sticky`. Below `lg` the document scrolls, so it sticks the old way.
+ */
+.adm-topbar {
+  height: var(--adm-topbar);
+  flex-shrink: 0;
+  background: var(--adm-bg);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+@media (min-width: 1024px) {
+  .adm-topbar {
+    position: static;
+  }
+}
+
+/*
+ * The gutter lives on the inner element, not on the bar.
+ *
+ * Both this and `.adm-content` are `max-width: 1440px` with `box-sizing:
+ * border-box`, so the cap has to include the gutter in both or the two
+ * measures land 28px apart — which showed up as a breadcrumb sitting to the
+ * left of the page title below it on a wide screen.
+ */
+.adm-topbar-inner {
+  height: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+  padding-inline: var(--adm-gutter);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* ------------------------------------------------------------ topbar identity */
+
+/*
+ * Who is signed in, at the top-right — the slot the reference layout gives it,
+ * and a better one than the foot of the rail: there is room for a name and an
+ * address side by side instead of two lines truncated into 200px.
+ */
+.adm-topbar-user {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+/* The name is the first thing to go when the bar gets tight; the avatar and
+   the sign-out control are the two that have to survive to 390px. */
+.adm-topbar-id {
+  display: none;
+  min-width: 0;
+  text-align: right;
+}
+
+@media (min-width: 640px) {
+  .adm-topbar-id {
+    display: block;
+  }
+}
+
+.adm-topbar-name {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--adm-fg);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.adm-topbar-mail {
+  display: block;
+  font-size: 11px;
+  line-height: 1.25;
+  color: var(--adm-fg-4);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/*
+ * The avatar. Repurposed for the light bar now that the rail no longer carries
+ * an account row — a lit brand disc, the same treatment as `.adm-stat-icon`.
+ */
+.adm-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: var(--adm-r-full);
+  background: var(--adm-brand);
+  color: var(--adm-on-nav);
+  display: grid;
+  place-items: center;
+  font-size: 12.5px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.adm-signout {
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border-radius: var(--adm-r-full);
+  color: var(--adm-fg-4);
+  cursor: pointer;
+  transition:
+    color 0.12s ease,
+    background-color 0.12s ease;
+}
+
+.adm-signout:hover:not(:disabled) {
+  color: var(--adm-danger);
+  background: var(--adm-danger-bg);
+}
+
+.adm-signout:focus-visible {
+  outline: 2px solid var(--adm-brand);
+  outline-offset: 2px;
+}
+
+.adm-signout:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.adm-crumb {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--adm-fg-3);
+  min-width: 0;
+}
+
+.adm-crumb-sep {
+  color: var(--adm-fg-4);
+}
+
+.adm-content {
+  /* The generous bottom padding is for the sticky save bar: without it the
+     last field sits underneath the bar and cannot be scrolled clear of it. */
+  padding: 24px var(--adm-gutter) 104px;
+  /*
+   * A ceiling so a long form does not stretch to 2000px, and `margin-inline:
+   * auto` so that ceiling reads as a centred column rather than a left-aligned
+   * block with dead space down the right-hand side.
+   *
+   * 1440px is chosen against the content, not a device: it is wide enough that
+   * a 1536px laptop — sidebar and gutters removed — never hits the cap at all,
+   * so the common case has no leftover space to explain.
+   */
+  max-width: 1440px;
+  margin-inline: auto;
+  width: 100%;
+}
+
+/* ---------------------------------------------------------------- headings */
+
+.adm-page-title {
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+}
+
+.adm-page-lede {
+  margin: 5px 0 0;
+  font-size: 13.5px;
+  color: var(--adm-fg-3);
+  max-width: 62ch;
+}
+
+.adm-section-title {
+  font-size: 14.5px;
+  font-weight: 700;
+}
+
+.adm-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--adm-fg-3);
+}
+
+/* ---------------------------------------------------------------- surfaces */
+
+.adm-card {
+  background: var(--adm-surface);
+  border: 1px solid var(--adm-line);
+  border-radius: var(--adm-r-lg);
+  /* The site's card shadow, not the hairline `xs`. A card has to sit *on* the
+     canvas; a 1px border alone leaves it printed onto it. */
+  box-shadow: var(--adm-shadow-sm);
+}
+
+.adm-card-head {
+  padding: 15px 18px;
+  border-bottom: 1px solid var(--adm-line);
+  border-radius: var(--adm-r-lg) var(--adm-r-lg) 0 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.adm-card-body {
+  padding: 18px;
+}
+
+/* ---------------------------------------------------------------- stat tile */
+
+/*
+ * The stat tile, built on the reference layout: an icon and the headline in the
+ * head, a rule, then two labelled figures in the foot. What stops it reading as
+ * a plain box is that structure — not a tint over it.
+ */
+.adm-stat {
+  position: relative;
+  background: var(--adm-surface);
+  border: 1px solid var(--adm-line);
+  border-radius: var(--adm-r-lg);
+  box-shadow: var(--adm-shadow-sm);
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  transition:
+    transform 0.25s var(--adm-ease),
+    box-shadow 0.25s var(--adm-ease);
+}
+
+.adm-stat:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--adm-shadow-md);
+}
+
+/* Head: the icon, then the name and the headline figure stacked beside it. */
+.adm-stat-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.adm-stat-heading {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.adm-stat-label {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--adm-fg-3);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.adm-stat-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--adm-r-full);
+  /* A `--b50` disc carrying the mark in `--b900`, the site's own chip: the
+     icon is a label for the card, not a second focal point beside the number. */
+  background: var(--adm-brand-soft);
+  color: var(--adm-brand);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.adm-stat-value {
+  font-size: 27px;
+  line-height: 1.16;
+  font-weight: 800;
+  color: var(--adm-fg);
+}
+
+/*
+ * Foot: a rule, then two labelled figures side by side — the reference card's
+ * "Rate / Type" strip. Both figures are real counts the dashboard already
+ * queries, so the card says more than the headline alone did.
+ */
+.adm-stat-foot {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--adm-line);
+}
+
+.adm-stat-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+/* The label above the figure, as the reference has it. */
+.adm-stat-cell-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--adm-fg-4);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.adm-stat-cell-value {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--adm-fg);
+}
+
+/* A figure that is the point of the card — unread mail, a hidden range. */
+.adm-stat-cell-value[data-tone="warn"] {
+  color: var(--adm-warn);
+}
+
+/* ---------------------------------------------------------------- meter */
+
+/*
+ * A proportional bar. The track is inset rather than a flat grey line, and the
+ * fill is lit the same way every other brand surface in the panel is, so a row
+ * of these reads as designed rather than as six `<hr>`s.
+ */
+.adm-meter {
+  height: 7px;
+  border-radius: var(--adm-r-full);
+  background: var(--adm-line);
+  box-shadow: inset 0 1px 2px rgba(13, 71, 161, 0.07);
+  overflow: hidden;
+}
+
+.adm-meter-fill {
+  display: block;
+  height: 100%;
+  border-radius: var(--adm-r-full);
+  background: var(--adm-brand);
+  transition: width 0.4s var(--adm-ease);
+}
+
+/* A range below the publish threshold is the one case that is not brand. */
+.adm-meter-fill[data-tone="warn"] {
+  background: var(--adm-warn);
+}
+
+/* ---------------------------------------------------------------- table */
+
+.adm-table-wrap {
+  overflow-x: auto;
+  /*
+   * A positioning context, so an absolutely-positioned descendant resolves
+   * against this box rather than the page.
+   *
+   * Without it the `sr-only` span naming the action column had the initial
+   * containing block as its parent, landing 700px into the document and
+   * stretching the root scroll width past the viewport — a horizontal page
+   * scrollbar on mobile, caused by a 1px element nobody can see.
+   */
+  position: relative;
+}
+
+.adm-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 13px;
+}
+
+.adm-table th {
+  text-align: left;
+  padding: 9px 18px;
+  background: var(--adm-sunken);
+  border-bottom: 1px solid var(--adm-line);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--adm-fg-3);
+  white-space: nowrap;
+}
+
+.adm-table td {
+  padding: 12px 18px;
+  border-bottom: 1px solid var(--adm-line);
+  color: var(--adm-fg-2);
+  vertical-align: middle;
+}
+
+.adm-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.adm-table tbody tr td {
+  transition: background-color 0.14s ease;
+}
+
+.adm-table tbody tr:hover td {
+  background: var(--adm-wash);
+}
+
+.adm-table tbody tr:hover td:first-child {
+  box-shadow: inset 3px 0 0 var(--adm-brand-accent);
+}
+
+/*
+ * A floor for a table with many columns.
+ *
+ * Without it the browser meets a narrow viewport by squeezing columns until a
+ * composition wraps onto five lines and every row is 90px tall. A minimum
+ * width keeps the rows scannable and moves the compromise to a horizontal
+ * scroll inside `.adm-table-wrap`, which is the one the operator can act on.
+ */
+.adm-table-lg {
+  min-width: 980px;
+}
+
+/*
+ * The composition gets the slack in the layout.
+ *
+ * It is the primary search key for this audience, and it is the only column
+ * whose content varies from 12 to 90 characters. Every column beside it is
+ * `nowrap`, so without a floor here the browser satisfies them first and
+ * squeezes the composition into five wrapped lines — 90px-tall rows built
+ * around the one field that should be easiest to read.
+ */
+.adm-table-lg .adm-comp {
+  min-width: 20ch;
+}
+
+.adm-table-strong {
+  color: var(--adm-fg);
+  font-weight: 600;
+}
+
+/* ---------------------------------------------------------------- badge */
+
+.adm-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 8px;
+  border-radius: var(--adm-r-full);
+  border: 1px solid transparent;
+  font-size: 11.5px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.adm-badge::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-radius: var(--adm-r-full);
+  background: currentColor;
+  flex-shrink: 0;
+}
+
+.adm-badge-neutral {
+  background: var(--adm-hover);
+  border-color: var(--adm-line-strong);
+  color: var(--adm-fg-2);
+}
+.adm-badge-ok {
+  background: var(--adm-ok-bg);
+  border-color: var(--adm-ok-line);
+  color: var(--adm-ok);
+}
+.adm-badge-warn {
+  background: var(--adm-warn-bg);
+  border-color: var(--adm-warn-line);
+  color: var(--adm-warn);
+}
+.adm-badge-danger {
+  background: var(--adm-danger-bg);
+  border-color: var(--adm-danger-line);
+  color: var(--adm-danger);
+}
+.adm-badge-info {
+  background: var(--adm-info-bg);
+  border-color: var(--adm-info-line);
+  color: var(--adm-info);
+}
+.adm-badge-plain::before {
+  display: none;
+}
+/* A badge long enough to widen its column may wrap instead. The radius steps
+   down from a pill because a two-line pill reads as a lozenge. */
+.adm-badge-wrap {
+  white-space: normal;
+  border-radius: var(--adm-r-xs);
+}
+
+/* ---------------------------------------------------------------- buttons */
+
+.adm-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: 36px;
+  padding: 0 16px;
+  /* A pill. Every button on the public site is `rounded-full`, and it is the
+     brand's most recognisable shape — carried over at panel scale. */
+  border-radius: var(--adm-r-full);
+  border: 1px solid transparent;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    background-color 0.14s ease,
+    border-color 0.14s ease,
+    color 0.14s ease,
+    filter 0.14s ease,
+    transform 0.22s var(--adm-ease),
+    box-shadow 0.22s var(--adm-ease);
+  white-space: nowrap;
+}
+
+/* A press has to register, or a lift on hover just looks like drift. */
+.adm-btn:active:not(:disabled) {
+  transform: translateY(0);
+  transition-duration: 0.05s;
+}
+
+.adm-btn:focus-visible {
+  outline: 2px solid var(--adm-brand);
+  outline-offset: 2px;
+}
+
+.adm-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* Flat `--b900`, lifting to `--color-brand-primary-hover` — the site's own
+   two-state button, with a tinted shadow doing the elevation. */
+.adm-btn-primary {
+  background: var(--adm-brand);
+  color: var(--adm-on-nav);
+  box-shadow:
+    0 1px 2px rgba(13, 71, 161, 0.24),
+    0 6px 16px -6px rgba(13, 71, 161, 0.5);
+}
+.adm-btn-primary:hover:not(:disabled) {
+  background: var(--adm-brand-hover);
+  transform: translateY(-1px);
+  box-shadow:
+    0 2px 4px rgba(13, 71, 161, 0.24),
+    0 12px 24px -6px rgba(13, 71, 161, 0.55);
+}
+
+.adm-btn-secondary {
+  background: var(--adm-surface);
+  border-color: var(--adm-line-strong);
+  color: var(--adm-fg);
+  box-shadow: var(--adm-shadow-xs);
+}
+.adm-btn-secondary:hover:not(:disabled) {
+  background: var(--adm-sunken);
+  border-color: var(--adm-brand-line);
+  color: var(--adm-brand);
+  transform: translateY(-1px);
+  box-shadow: var(--adm-shadow-sm);
+}
+
+.adm-btn-ghost {
+  background: transparent;
+  color: var(--adm-fg-2);
+}
+.adm-btn-ghost:hover:not(:disabled) {
+  background: var(--adm-brand-soft);
+  color: var(--adm-brand);
+}
+
+.adm-btn-sm {
+  height: 30px;
+  padding: 0 12px;
+  font-size: 12.5px;
+}
+
+/*
+ * The drawer toggle, hidden from `lg` up.
+ *
+ * This cannot be a `lg:hidden` utility. `.adm-btn` sets `display:
+ * inline-flex`, admin.css is loaded after the Tailwind utilities, and both
+ * selectors are one class — so source order decided it and the hamburger sat
+ * beside the breadcrumb on every desktop screen. Same collision as
+ * `.adm-sidebar`: a component class that sets `display` or `position` wins,
+ * so that property has to be stated here.
+ */
+.adm-nav-toggle {
+  padding-inline: 8px;
+}
+
+@media (min-width: 1024px) {
+  .adm-nav-toggle {
+    display: none;
+  }
+}
+
+/* ---------------------------------------------------------------- fields */
+
+.adm-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  /*
+   * A positioning context for absolutely-positioned children — the visually
+   * hidden file input among them. It resolves at its static position here
+   * either way, but see the `.adm-table-wrap` note: an `sr-only` element that
+   * escapes to the initial containing block is how a stray page-level
+   * scrollbar appears, and this costs nothing to prevent.
+   */
+  position: relative;
+}
+
+.adm-field-label {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--adm-fg-2);
+}
+
+.adm-input {
+  width: 100%;
+  height: 38px;
+  padding: 0 12px;
+  background: var(--adm-surface);
+  border: 1px solid var(--adm-line-strong);
+  border-radius: var(--adm-r-sm);
+  font-size: 13.5px;
+  color: var(--adm-fg);
+  box-shadow: var(--adm-shadow-xs);
+  transition:
+    border-color 0.12s ease,
+    box-shadow 0.12s ease;
+}
+
+.adm-input::placeholder {
+  color: var(--adm-fg-4);
+}
+
+.adm-input:hover:not(:disabled):not(:focus) {
+  border-color: var(--adm-brand-line);
+}
+
+.adm-input:focus {
+  outline: none;
+  border-color: var(--adm-brand-accent);
+  box-shadow: 0 0 0 3px var(--adm-ring);
+}
+
+.adm-input:disabled {
+  background: var(--adm-sunken);
+  color: var(--adm-fg-3);
+}
+
+.adm-input[aria-invalid="true"] {
+  border-color: var(--adm-danger-line);
+}
+.adm-input[aria-invalid="true"]:focus {
+  border-color: var(--adm-danger);
+  box-shadow: 0 0 0 3px var(--adm-ring-danger);
+}
+
+/*
+ * Chrome paints autofilled inputs with its own pale blue and ignores
+ * `background`. An inset shadow the size of the field is the only way to
+ * override it, so an autofilled form still looks like the design.
+ */
+.adm-input:-webkit-autofill,
+.adm-input:-webkit-autofill:hover,
+.adm-input:-webkit-autofill:focus {
+  -webkit-box-shadow:
+    0 0 0 1000px var(--adm-surface) inset,
+    var(--adm-shadow-xs);
+  -webkit-text-fill-color: var(--adm-fg);
+  caret-color: var(--adm-fg);
+}
+
+/* A field with a trailing control keeps its text clear of it. */
+.adm-input-affix {
+  position: relative;
+}
+.adm-input-affix .adm-input {
+  padding-right: 42px;
+}
+
+.adm-input-btn {
+  position: absolute;
+  top: 50%;
+  right: 5px;
+  transform: translateY(-50%);
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border-radius: var(--adm-r-full);
+  color: var(--adm-fg-4);
+  cursor: pointer;
+  transition:
+    color 0.12s ease,
+    background-color 0.12s ease;
+}
+.adm-input-btn:hover {
+  color: var(--adm-brand);
+  background: var(--adm-brand-soft);
+}
+.adm-input-btn:focus-visible {
+  outline: 2px solid var(--adm-brand);
+  outline-offset: 1px;
+}
+
+.adm-hint {
+  font-size: 12px;
+  color: var(--adm-fg-3);
+}
+
+.adm-error {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 10px 12px;
+  background: var(--adm-danger-bg);
+  border: 1px solid var(--adm-danger-line);
+  border-radius: var(--adm-r-sm);
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--adm-danger);
+}
+
+/* ---------------------------------------------------------------- empty */
+
+.adm-empty {
+  padding: 40px 24px;
+  text-align: center;
+}
+
+.adm-empty-icon {
+  width: 48px;
+  height: 48px;
+  margin: 0 auto 12px;
+  /* The site draws every empty/confirmation state as a circular `b50` disc
+     with the brand mark inside it — EnquiryModal and CartDrawer both. The halo
+     is a box-shadow, so it costs no layout. */
+  border-radius: var(--adm-r-full);
+  background: var(--adm-brand-soft);
+  box-shadow: 0 0 0 7px rgba(227, 242, 253, 0.46);
+  color: var(--adm-brand);
+  display: grid;
+  place-items: center;
+}
+
+.adm-empty-title {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--adm-fg);
+}
+
+.adm-empty-body {
+  margin: 4px auto 0;
+  max-width: 42ch;
+  font-size: 12.5px;
+  color: var(--adm-fg-3);
+}
+
+/* ---------------------------------------------------------------- login */
+
+/*
+ * A two-panel card: brand block on the left, form on the right, floating on a
+ * near-white ground. The brand panel is not decoration — it is what makes a
+ * bare login screen feel like part of a product rather than a stray form.
+ *
+ * Below `md` the panel collapses to a slim band above the form, because a
+ * 50/50 split at 390px leaves the form no room.
+ */
+.adm-auth {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px 20px;
+  background: var(--adm-canvas-deep);
+}
+
+.adm-auth-card {
+  width: 100%;
+  max-width: 960px;
+  display: grid;
+  grid-template-columns: 1fr;
+  background: var(--adm-surface);
+  /* `rounded-3xl` — the radius the site gives every floating form card
+     (EnquirySection, FranchiseApplicationForm, EnquiryModal). */
+  border-radius: var(--adm-r-xl);
+  border: 1px solid var(--adm-line);
+  overflow: hidden;
+  box-shadow:
+    0 1px 2px rgba(13, 71, 161, 0.06),
+    var(--adm-shadow-lg);
+}
+
+@media (min-width: 820px) {
+  .adm-auth-card {
+    grid-template-columns: 0.86fr 1fr;
+    min-height: 560px;
+  }
+}
+
+.adm-auth-brand {
+  position: relative;
+  overflow: hidden;
+  padding: 26px 28px;
+  color: var(--adm-on-nav);
+  background: var(--adm-brand);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 14px;
+  /* Room for the pinned footer, so centring is not thrown off by it. */
+  padding-bottom: 58px;
+}
+
+@media (min-width: 820px) {
+  .adm-auth-brand {
+    padding: 44px 40px 66px;
+  }
+
+  .adm-auth-foot {
+    left: 40px;
+    bottom: 34px;
+  }
+}
+
+/* A single soft highlight, so the panel is not a flat rectangle of blue. */
+.adm-auth-brand::after {
+  content: "";
+  position: absolute;
+  right: -22%;
+  bottom: -30%;
+  width: 78%;
+  aspect-ratio: 1;
+  border-radius: var(--adm-r-full);
+  background: rgba(255, 255, 255, 0.06);
+  pointer-events: none;
+}
+
+.adm-auth-wordmark {
+  position: relative;
+  font-size: 34px;
+  line-height: 1.05;
+  font-weight: 800;
+  letter-spacing: -0.028em;
+  color: var(--adm-on-nav);
+}
+
+@media (min-width: 820px) {
+  .adm-auth-wordmark {
+    font-size: 46px;
+  }
+}
+
+.adm-auth-rule {
+  position: relative;
+  width: 56px;
+  height: 3px;
+  border-radius: var(--adm-r-full);
+  background: var(--adm-brand-line);
+}
+
+/* Pinned rather than pushed with `margin-top: auto`, which fought the panel's
+   `justify-content: center` and left a void in the middle. */
+.adm-auth-foot {
+  position: absolute;
+  left: 28px;
+  bottom: 24px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.adm-auth-form {
+  padding: 30px 26px 34px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+@media (min-width: 820px) {
+  .adm-auth-form {
+    padding: 48px 52px;
+  }
+}
+
+.adm-auth-title {
+  font-size: 23px;
+  /* `font-extrabold` — the weight the site gives every form card's heading. */
+  font-weight: 800;
+  letter-spacing: -0.022em;
+}
+
+.adm-auth-sub {
+  /* Spacing lives here, not in a utility on the element: this rule sets the
+     `margin` shorthand, which beats a `mb-*` class and silently collapsed the
+     gap above the first field. */
+  margin: 7px 0 26px;
+  font-size: 13.5px;
+  color: var(--adm-fg-3);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .adm *,
+  .adm *::before,
+  .adm *::after {
+    transition-duration: 0.01ms !important;
+  }
+  /* The site drops `.card-lift`'s translate under reduced motion; the panel's
+     lifts are the same gesture and go the same way. */
+  .adm-stat:hover,
+  .adm-btn:hover:not(:disabled) {
+    transform: none;
+  }
+}
+
+/* ================================================================ modules
+ *
+ * Everything below is shared by the CRUD modules: the list screen (toolbar,
+ * row actions, pagination) and the edit screen (sectioned form, sticky save
+ * bar). Written once here rather than per module, because ten modules each
+ * re-deriving the same layout in Tailwind utilities is how a panel starts
+ * drifting out of alignment.
+ */
+
+/*
+ * The two glyphs that have to be background images rather than markup: a
+ * select's chevron and a checkbox's tick both replace a native control's own
+ * painting, and neither element can hold a child element to put an `<svg>` in.
+ * Held as tokens so the stroke colour is stated once.
+ */
+.adm {
+  --adm-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%234a5b75' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 8 5 5 5-5'/%3E%3C/svg%3E");
+  --adm-tick: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23ffffff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m3.5 8.4 2.9 2.9 6.1-7'/%3E%3C/svg%3E");
+}
+
+/* ---------------------------------------------------------------- toolbar */
+
+.adm-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 18px;
+  border-bottom: 1px solid var(--adm-line);
+  background: var(--adm-sunken);
+  border-radius: var(--adm-r-lg) var(--adm-r-lg) 0 0;
+}
+
+/* The search box takes the slack; the selects stay their natural width. */
+.adm-toolbar-grow {
+  flex: 1 1 240px;
+  min-width: 190px;
+  max-width: 360px;
+}
+
+.adm-toolbar-count {
+  margin-left: auto;
+  font-size: 12px;
+  color: var(--adm-fg-3);
+  white-space: nowrap;
+}
+
+/* ---------------------------------------------------------------- search */
+
+.adm-search {
+  position: relative;
+}
+
+.adm-search .adm-input {
+  padding-left: 34px;
+  padding-right: 32px;
+}
+
+/*
+ * Chrome, Edge and Safari draw their own clear button inside a `type="search"`
+ * field, so every toolbar that also renders `.adm-search-clear` showed two
+ * crosses the moment somebody typed. The panel's own button is the one that
+ * stays: it is themed, it sits on the shadow/ink ramp, and it is what clears
+ * the `q` param through the same debounce as a keystroke. Firefox draws
+ * nothing here, so the WebKit pseudo-elements are the whole rule.
+ */
+.adm-search input[type="search"]::-webkit-search-cancel-button,
+.adm-search input[type="search"]::-webkit-search-decoration {
+  -webkit-appearance: none;
+  appearance: none;
+  display: none;
+}
+
+.adm-search-icon {
+  position: absolute;
+  left: 11px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--adm-fg-4);
+  pointer-events: none;
+}
+
+.adm-search-clear {
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 22px;
+  height: 22px;
+  display: grid;
+  place-items: center;
+  border-radius: var(--adm-r-full);
+  color: var(--adm-fg-4);
+  cursor: pointer;
+}
+.adm-search-clear:hover {
+  color: var(--adm-brand);
+  background: var(--adm-brand-soft);
+}
+
+/* ---------------------------------------------------------------- select */
+
+/*
+ * `appearance: none` plus a background chevron. A native select renders at
+ * three different heights across the browsers this panel has to look
+ * identical in, and none of them match the 38px input beside it.
+ */
+.adm-select {
+  width: 100%;
+  height: 38px;
+  padding: 0 32px 0 12px;
+  appearance: none;
+  background-color: var(--adm-surface);
+  background-image: var(--adm-chevron);
+  background-repeat: no-repeat;
+  background-position: right 9px center;
+  background-size: 16px 16px;
+  border: 1px solid var(--adm-line-strong);
+  border-radius: var(--adm-r-sm);
+  font-size: 13.5px;
+  color: var(--adm-fg);
+  box-shadow: var(--adm-shadow-xs);
+  cursor: pointer;
+  transition:
+    border-color 0.12s ease,
+    box-shadow 0.12s ease;
+}
+
+.adm-select:hover:not(:disabled):not(:focus) {
+  border-color: var(--adm-brand-line);
+}
+
+.adm-select:focus {
+  outline: none;
+  border-color: var(--adm-brand-accent);
+  box-shadow: 0 0 0 3px var(--adm-ring);
+}
+
+.adm-select[aria-invalid="true"] {
+  border-color: var(--adm-danger-line);
+}
+
+.adm-select-sm {
+  height: 34px;
+  width: auto;
+  min-width: 134px;
+  font-size: 13px;
+}
+
+/* ---------------------------------------------------------------- textarea */
+
+.adm-textarea {
+  width: 100%;
+  min-height: 92px;
+  padding: 9px 12px;
+  background: var(--adm-surface);
+  border: 1px solid var(--adm-line-strong);
+  border-radius: var(--adm-r-sm);
+  font-family: inherit;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--adm-fg);
+  box-shadow: var(--adm-shadow-xs);
+  resize: vertical;
+  transition:
+    border-color 0.12s ease,
+    box-shadow 0.12s ease;
+}
+
+.adm-textarea::placeholder {
+  color: var(--adm-fg-4);
+}
+
+.adm-textarea:hover:not(:disabled):not(:focus) {
+  border-color: var(--adm-brand-line);
+}
+
+.adm-textarea:focus {
+  outline: none;
+  border-color: var(--adm-brand-accent);
+  box-shadow: 0 0 0 3px var(--adm-ring);
+}
+
+.adm-textarea[aria-invalid="true"] {
+  border-color: var(--adm-danger-line);
+}
+
+/* A one-item-per-line field reads better in mono — the lines are data. */
+.adm-textarea-lines {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 12.5px;
+  min-height: 104px;
+}
+
+/* ---------------------------------------------------------------- prefix */
+
+/*
+ * A read-only prefix welded to the left of an input, for the slug field. The
+ * URL the slug produces is the thing being edited, so showing only its tail
+ * invites guessing.
+ */
+.adm-input-wrap {
+  display: flex;
+  align-items: stretch;
+  min-width: 0;
+}
+
+.adm-input-prefix {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 10px;
+  border: 1px solid var(--adm-line-strong);
+  border-right: 0;
+  border-radius: var(--adm-r-sm) 0 0 var(--adm-r-sm);
+  background: var(--adm-sunken);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 12px;
+  color: var(--adm-fg-3);
+  white-space: nowrap;
+}
+
+.adm-input-wrap .adm-input {
+  border-radius: 0 var(--adm-r-sm) var(--adm-r-sm) 0;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 12.5px;
+}
+
+@media (max-width: 540px) {
+  /* At this width the prefix eats the field; stack rather than shrink. */
+  .adm-input-wrap {
+    flex-direction: column;
+  }
+  .adm-input-prefix {
+    border-right: 1px solid var(--adm-line-strong);
+    border-bottom: 0;
+    border-radius: var(--adm-r-sm) var(--adm-r-sm) 0 0;
+    padding: 5px 10px;
+  }
+  .adm-input-wrap .adm-input {
+    border-radius: 0 0 var(--adm-r-sm) var(--adm-r-sm);
+  }
+}
+
+/* ---------------------------------------------------------------- checkbox */
+
+.adm-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.adm-check input[type="checkbox"] {
+  appearance: none;
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  margin-top: 1px;
+  border: 1px solid var(--adm-line-strong);
+  border-radius: 5px;
+  background-color: var(--adm-surface);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 14px 14px;
+  cursor: pointer;
+  transition:
+    background-color 0.12s ease,
+    border-color 0.12s ease;
+}
+
+.adm-check input[type="checkbox"]:checked {
+  background-color: var(--adm-brand);
+  border-color: var(--adm-brand);
+  background-image: var(--adm-tick);
+}
+
+.adm-check input[type="checkbox"]:focus-visible {
+  outline: 2px solid var(--adm-brand);
+  outline-offset: 2px;
+}
+
+.adm-check-text {
+  min-width: 0;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--adm-fg);
+  line-height: 1.45;
+}
+
+.adm-check-note {
+  display: block;
+  margin-top: 1px;
+  font-size: 11.5px;
+  font-weight: 400;
+  color: var(--adm-fg-3);
+}
+
+/* A checkbox that reads as a selectable tile — the range picker. */
+.adm-check-tile {
+  align-items: center;
+  padding: 9px 11px;
+  border: 1px solid var(--adm-line);
+  border-radius: var(--adm-r-sm);
+  background: var(--adm-surface);
+  transition:
+    border-color 0.12s ease,
+    background-color 0.12s ease;
+}
+
+.adm-check-tile:hover {
+  border-color: var(--adm-line-strong);
+}
+
+.adm-check-tile:has(input:checked) {
+  border-color: var(--adm-brand-line);
+  background: var(--adm-brand-soft);
+}
+
+/* ---------------------------------------------------------------- form */
+
+.adm-form-section + .adm-form-section {
+  margin-top: 20px;
+}
+
+/*
+ * Two columns from `md` up. A field needing the full width opts in with
+ * `.adm-col-2`, rather than the grid inferring it from the field type.
+ */
+.adm-form-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px 18px;
+}
+
+@media (min-width: 768px) {
+  .adm-form-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .adm-col-2 {
+    grid-column: span 2;
+  }
+}
+
+/* ------------------------------------------------------ repeater rows */
+
+/*
+ * A repeater whose rows carry several fields each — the range's "what's in
+ * this range" cards are the first. A list of single values stays a
+ * one-per-line textarea (`.adm-textarea-lines`); this is for the case where
+ * that would be a syntax rather than a form.
+ *
+ * `display` and `margin` live here rather than in Tailwind utilities on the
+ * component: `admin.css` loads after the utilities, so a component class beats
+ * a utility on the same property, and mixing the two has already cost three
+ * bugs in this file's history.
+ */
+.adm-repeat {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.adm-repeat-row {
+  border: 1px solid var(--adm-line);
+  /* `bg-[var(--card-tint)] rounded-xl border border-slate-100` — the site's
+     own nested-row treatment, from CartDrawer. */
+  border-radius: var(--adm-r);
+  background: var(--adm-sunken);
+  padding: 12px 14px 14px;
+}
+
+.adm-repeat-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+/*
+ * The row number is the handle every error message points at ("Card 3,
+ * note: …"), so it is drawn rather than left to be counted.
+ */
+.adm-repeat-index {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+  color: var(--adm-fg-4);
+}
+
+/*
+ * Two columns from `md`, matching `.adm-form-grid` — a row of four fields
+ * across a 1200px card gives each one more width than its content ever needs,
+ * and the eye stops associating them as one card.
+ */
+.adm-repeat-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px 14px;
+}
+
+@media (min-width: 768px) {
+  .adm-repeat-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/*
+ * The save bar sticks to the bottom of the viewport. A product form is long
+ * enough that a footer button sits below the fold on every screen, and having
+ * to scroll to the end to save is the complaint that follows.
+ */
+.adm-form-foot {
+  position: sticky;
+  bottom: 0;
+  z-index: 5;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 20px;
+  padding: 14px 18px;
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: saturate(180%) blur(14px);
+  -webkit-backdrop-filter: saturate(180%) blur(14px);
+  border: 1px solid var(--adm-line);
+  border-radius: var(--adm-r-lg);
+  box-shadow: var(--adm-shadow-md);
+}
+
+.adm-form-foot-spacer {
+  margin-left: auto;
+}
+
+/* ---------------------------------------------------------------- row acts */
+
+.adm-row-acts {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+}
+
+.adm-icon-btn {
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  /* The site's icon buttons are circles filled with `b50` on hover — the
+     header's search and cart controls, and every modal close button. */
+  border-radius: var(--adm-r-full);
+  color: var(--adm-fg-3);
+  cursor: pointer;
+  transition:
+    color 0.12s ease,
+    background-color 0.12s ease;
+}
+
+.adm-icon-btn:hover:not(:disabled) {
+  color: var(--adm-brand);
+  background: var(--adm-brand-soft);
+}
+
+.adm-icon-btn:focus-visible {
+  outline: 2px solid var(--adm-brand);
+  outline-offset: 1px;
+}
+
+.adm-icon-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.adm-icon-btn-danger:hover:not(:disabled) {
+  color: var(--adm-danger);
+  background: var(--adm-danger-bg);
+}
+
+.adm-btn-danger {
+  background: var(--adm-surface);
+  border-color: var(--adm-danger-line);
+  color: var(--adm-danger);
+  box-shadow: var(--adm-shadow-xs);
+}
+.adm-btn-danger:hover:not(:disabled) {
+  background: var(--adm-danger-bg);
+  border-color: var(--adm-danger);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 18px -6px rgba(180, 35, 24, 0.36);
+}
+
+/* ---------------------------------------------------------------- switch */
+
+.adm-switch {
+  position: relative;
+  flex-shrink: 0;
+  width: 34px;
+  height: 19px;
+  padding: 0;
+  border-radius: var(--adm-r-full);
+  border: 1px solid var(--adm-line-strong);
+  background: var(--adm-line);
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.adm-switch::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 13px;
+  height: 13px;
+  border-radius: var(--adm-r-full);
+  background: var(--adm-surface);
+  box-shadow: var(--adm-shadow-xs);
+  transition: transform 0.15s ease;
+}
+
+/*
+ * "On" is the brand blue, not green.
+ *
+ * The site's palette has no green in it, and a published-state column is a
+ * column of these — the single largest block of colour on a list screen. Green
+ * there put the one hue the brand does not own in the most repeated position
+ * in the panel. The state is still unambiguous, and `--adm-ok` stays for what
+ * it is actually for: a confirmation that something just happened.
+ */
+.adm-switch[aria-checked="true"] {
+  background: var(--adm-brand);
+  border-color: var(--adm-brand);
+}
+
+.adm-switch[aria-checked="true"]::after {
+  transform: translateX(15px);
+}
+
+.adm-switch:focus-visible {
+  outline: 2px solid var(--adm-brand);
+  outline-offset: 2px;
+}
+
+.adm-switch:disabled {
+  opacity: 0.55;
+  cursor: progress;
+}
+
+/* ---------------------------------------------------------------- paging */
+
+.adm-pager {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 18px;
+  border-top: 1px solid var(--adm-line);
+  background: var(--adm-sunken);
+  border-radius: 0 0 var(--adm-r-lg) var(--adm-r-lg);
+}
+
+.adm-pager-text {
+  font-size: 12px;
+  color: var(--adm-fg-3);
+}
+
+.adm-pager-nav {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* An anchor styled as a button needs the button's box, not a link's. */
+.adm-pager-nav .adm-btn {
+  text-decoration: none;
+}
+
+/* ---------------------------------------------------------------- flash */
+
+/*
+ * The "saved" confirmation. A banner rather than a floating toast: a toast
+ * that has already faded cannot answer "did that save?", and an operator
+ * glancing away for two seconds is the normal case, not the exception.
+ */
+.adm-flash {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin-bottom: 16px;
+  padding: 11px 13px;
+  border-radius: var(--adm-r-sm);
+  border: 1px solid var(--adm-ok-line);
+  background: var(--adm-ok-bg);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--adm-ok);
+}
+
+.adm-flash-icon {
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+/* ---------------------------------------------------------------- misc */
+
+.adm-mono {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 12px;
+  color: var(--adm-fg-3);
+}
+
+/*
+ * A composition cell.
+ *
+ * The one place the site's `CompositionStrip` is deliberately not reproduced:
+ * `.comp` is a tinted block sized for one product, and repeating that fill on
+ * every row of a 50-row table turns the signature element into noise. The
+ * colour is the site's; the fill is dropped.
+ */
+.adm-comp {
+  display: block;
+  max-width: 44ch;
+  font-size: 12.5px;
+  color: var(--adm-fg-2);
+}
+
+/* ---------------------------------------------------------------- dialog */
+
+/*
+ * Built on native `<dialog>`, which brings the focus trap, the Escape key and
+ * inert background content for free — all three of which a hand-rolled modal
+ * gets wrong, and all three of which matter for a destructive confirmation.
+ *
+ * The element itself is only a positioning box; the visible card is inside it,
+ * so the backdrop and the panel can be styled independently.
+ */
+.adm-dialog {
+  width: calc(100% - 32px);
+  max-width: 424px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--adm-fg-2);
+  /*
+   * Restated because Tailwind Preflight zeroes the margin on every element,
+   * and a modal dialog is centred by the UA stylesheet through `margin: auto`
+   * against `inset: 0`. Without this the dialog pins to the top-left corner.
+   */
+  margin: auto;
+}
+
+.adm-dialog::backdrop {
+  /* `bg-slate-900/60 backdrop-blur-sm` — the scrim EnquiryModal and CartDrawer
+     already put over the public site, restated in ink900. */
+  background: rgba(15, 27, 45, 0.6);
+  backdrop-filter: blur(4px);
+}
+
+.adm-dialog-card {
+  padding: 24px;
+  background: var(--adm-surface);
+  border: 1px solid var(--adm-line);
+  border-radius: var(--adm-r-xl);
+  box-shadow: var(--adm-shadow-lg);
+  text-align: left;
+}
+
+.adm-dialog-icon {
+  width: 48px;
+  height: 48px;
+  margin-bottom: 14px;
+  display: grid;
+  place-items: center;
+  /* Circular, like every other medallion the site draws. */
+  border-radius: var(--adm-r-full);
+  background: var(--adm-danger-bg);
+  box-shadow: 0 0 0 7px rgba(254, 243, 242, 0.66);
+  color: var(--adm-danger);
+}
+
+.adm-dialog-title {
+  font-size: 15.5px;
+  font-weight: 800;
+  /* Titles quote a record's name, and a long one with no spaces would
+     otherwise run out of the 424px card. */
+  overflow-wrap: anywhere;
+}
+
+.adm-dialog-body {
+  margin: 6px 0 0;
+  font-size: 13px;
+  color: var(--adm-fg-3);
+}
+
+.adm-dialog-foot {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+/* A field-level validation message. Sits where the hint would have been. */
+.adm-field-error {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--adm-danger);
+}
+
+/* ---------------------------------------------------------------- upload */
+
+/*
+ * The empty state: a dashed target that is also the file input's label, so a
+ * click anywhere on it opens the picker without any JavaScript wiring.
+ */
+.adm-upload-zone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 26px 20px;
+  min-height: 148px;
+  text-align: center;
+  background: var(--adm-sunken);
+  border: 1.5px dashed var(--adm-line-strong);
+  border-radius: var(--adm-r-lg);
+  cursor: pointer;
+  transition:
+    border-color 0.12s ease,
+    background-color 0.12s ease;
+}
+
+.adm-upload-zone:hover {
+  border-color: var(--adm-brand-line);
+  background: var(--adm-brand-soft);
+}
+
+/* Driven by `data-dragging` rather than `:hover`, because a drag does not
+   necessarily hover — the pointer can enter from outside the window. */
+.adm-upload-zone[data-dragging="true"] {
+  border-color: var(--adm-brand);
+  background: var(--adm-brand-soft);
+}
+
+.adm-upload-zone:focus-within {
+  outline: 2px solid var(--adm-brand);
+  outline-offset: 2px;
+}
+
+.adm-upload-icon {
+  width: 38px;
+  height: 38px;
+  margin-bottom: 6px;
+  display: grid;
+  place-items: center;
+  border-radius: var(--adm-r-full);
+  background: var(--adm-brand-soft);
+  color: var(--adm-brand);
+}
+
+.adm-upload-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--adm-fg);
+}
+
+.adm-upload-link {
+  color: var(--adm-brand);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.adm-upload-bar {
+  display: block;
+  width: min(240px, 100%);
+  height: 5px;
+  margin-top: 8px;
+  border-radius: var(--adm-r-full);
+  background: var(--adm-line);
+  overflow: hidden;
+}
+
+.adm-upload-bar-fill {
+  display: block;
+  height: 100%;
+  border-radius: var(--adm-r-full);
+  background: var(--adm-brand);
+  transition: width 0.15s linear;
+}
+
+/* The filled state: preview, filename, and the two actions. */
+.adm-upload-filled {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 14px;
+  background: var(--adm-surface);
+  border: 1px solid var(--adm-line);
+  border-radius: var(--adm-r-lg);
+}
+
+.adm-upload-thumb {
+  width: 84px;
+  height: 84px;
+  flex-shrink: 0;
+  /* `contain`, not `cover`: a pack shot cropped to a square hides the label,
+     which is the one thing the operator is checking. */
+  object-fit: contain;
+  background: var(--adm-sunken);
+  border: 1px solid var(--adm-line);
+  border-radius: var(--adm-r);
+}
+
+.adm-upload-name {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 12px;
+  color: var(--adm-fg);
+  overflow-wrap: anywhere;
+}
+
+
+/* ============================================================ ENQUIRIES
+   The inbox is the only module with a read screen rather than a form, so it
+   is the only one that needed components of its own. Both are here rather
+   than as utility stacks on the element for the reason at the top of this
+   file: `admin.css` loads after the Tailwind utilities, so layout for a panel
+   component belongs in a class.
+   ------------------------------------------------------------------------ */
+
+/* The deleted filter, a checkbox in a row of selects. The form variant aligns
+   its box to the first line of a label that can wrap onto three; in a
+   single-line toolbar that reads as a pixel out of true. */
+.adm-toolbar .adm-check {
+  align-items: center;
+  height: 34px;
+  padding-inline: 2px;
+}
+
+.adm-toolbar .adm-check input[type="checkbox"] {
+  margin-top: 0;
+}
+
+.adm-toolbar .adm-check-text {
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+/* A record read rather than edited: label above value, wrapping into as many
+   columns as the card is wide enough for. `minmax(0, …)` because an email
+   address is one long word and would otherwise push the grid past its
+   container. */
+.adm-kv {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+  gap: 16px 24px;
+}
+
+.adm-kv-label {
+  display: block;
+  margin-bottom: 3px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.055em;
+  text-transform: uppercase;
+  color: var(--adm-fg-4);
+}
+
+.adm-kv-value {
+  display: block;
+  font-size: 13.5px;
+  color: var(--adm-fg);
+  /* An address or a molecule string has no spaces to break at. */
+  overflow-wrap: anywhere;
+}
+
+/* An unfilled optional field. Reads as "nothing was given", not as a value. */
+.adm-kv-value[data-empty="true"] {
+  color: var(--adm-fg-4);
+}
+
+/* The message somebody typed, shown as they typed it: a line break in a
+   requirement list is content, and HTML collapses it. */
+.adm-quote {
+  padding: 14px 16px;
+  background: var(--adm-sunken);
+  border: 1px solid var(--adm-line);
+  border-left: 3px solid var(--adm-brand-line);
+  border-radius: var(--adm-r);
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--adm-fg);
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+/* A record that has been deleted, stated across the top of its own screen —
+   the one place in the panel where a deleted record is still readable. */
+.adm-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 16px;
+  background: var(--adm-warn-bg);
+  border: 1px solid var(--adm-warn-line);
+  border-radius: var(--adm-r);
+  font-size: 13px;
+  color: var(--adm-fg);
+}
+
+.adm-notice-icon {
+  flex-shrink: 0;
+  margin-top: 1px;
+  color: var(--adm-warn);
+}
+
+/* ---------------------------------------------------------------- demo */
+
+.demo-ribbon {
+  position: fixed;
+  left: 50%;
+  bottom: 16px;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: max-content;
+  max-width: calc(100vw - 32px);
+  padding: 6px 6px 6px 16px;
+  border-radius: 999px;
+  background: var(--adm-fg, #111);
+  color: var(--adm-bg, #fff);
+  font-size: 12.5px;
+  line-height: 1.4;
+  box-shadow: 0 6px 24px rgb(0 0 0 / 0.18);
+  transform: translateX(-50%);
+  animation: demo-ribbon-in 0.25s ease-out both;
+}
+.demo-ribbon a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  white-space: nowrap;
+}
+.demo-ribbon-close {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  color: inherit;
+  opacity: 0.75;
+}
+.demo-ribbon-close:hover,
+.demo-ribbon-close:focus-visible {
+  opacity: 1;
+  background: rgb(255 255 255 / 0.14);
+}
+.demo-chip {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 60;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 32px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid var(--adm-line, rgb(0 0 0 / 0.1));
+  background: var(--adm-surface, #fff);
+  color: var(--adm-fg, #111);
+  font-size: 12px;
+  font-weight: 600;
+  box-shadow: 0 4px 14px rgb(0 0 0 / 0.1);
+  animation: demo-ribbon-in 0.25s ease-out both;
+}
+.demo-chip-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: #e8a33d;
+}
+@keyframes demo-ribbon-in {
+  from { opacity: 0; translate: 0 8px; }
+  to { opacity: 1; translate: 0 0; }
+}
+.demo-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 64px;
+  z-index: 61;
+  max-width: calc(100vw - 32px);
+  padding: 10px 16px;
+  border-radius: var(--adm-r-sm, 8px);
+  border: 1px solid var(--adm-ok-line);
+  background: var(--adm-ok-bg);
+  color: var(--adm-fg, #111);
+  font-size: 13px;
+  box-shadow: 0 6px 24px rgb(0 0 0 / 0.14);
+  opacity: 0;
+  transform: translate(-50%, 8px);
+  pointer-events: none;
+  transition: opacity 0.2s, transform 0.2s;
+}
+.demo-toast[data-open] {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+@media (prefers-reduced-motion: reduce) {
+  .demo-toast { transition: none; }
+}
+@media (max-width: 560px) {
+  .demo-ribbon { white-space: nowrap; font-size: 12px; }
+  .demo-ribbon-more { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .demo-ribbon, .demo-chip { animation: none; }
+}

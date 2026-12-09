@@ -1,0 +1,300 @@
+@import "tailwindcss";
+
+@theme {
+  /* ---- Pure Blue Color Palette ---- */
+  --color-brand-primary: #0D47A1;
+  --color-brand-primary-hover: #1565C0;
+  --color-brand-accent: #1976D2;
+  --color-brand-accent-hover: #1565C0;
+  --color-brand-accent-light: #E3F2FD;
+  --color-brand-dark: #082F6B;
+  --color-brand-deep: #051A3B;
+
+  --color-canvas: #F4F7FF;
+  --color-canvas-deep: #E8EFFC;
+  --color-card: #FFFFFF;
+  --color-card-tint: #F7FAFF;
+
+  --color-ink-900: #0F1B2D;
+  --color-ink-700: #33425C;
+  --color-ink-600: #4A5B75;
+  --color-ink-400: #94A3BB;
+  --color-ink-200: #DCE4F2;
+  --color-ink-100: #EAF0FB;
+
+  /* ---- Type ---- */
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
+
+  /* ---- Shadows ---- */
+  --shadow-xs: 0 1px 2px rgba(13, 71, 161, 0.05);
+  --shadow-card: 0 4px 20px rgba(13, 71, 161, 0.07), 0 1px 3px rgba(13, 71, 161, 0.04);
+  --shadow-hover: 0 16px 36px rgba(13, 71, 161, 0.16), 0 4px 12px rgba(13, 71, 161, 0.08);
+  --shadow-float: 0 20px 48px rgba(13, 71, 161, 0.18);
+
+  /* ---- Motion ---- */
+  /* Referenced by EnquiryModal and CartDrawer as `animate-fade-in`. Tailwind v4
+     ships no such utility, so it is declared here with its keyframes below. */
+  --animate-fade-in: fade-in 0.18s ease-out both;
+
+  /* ---- Radius ---- */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+}
+
+:root {
+  --canvas: #F4F7FF;
+  --canvas-deep: #E8EFFC;
+  --card: #FFFFFF;
+  --card-tint: #F7FAFF;
+
+  --b900: #0D47A1;
+  --b800: #1565C0;
+  --b700: #1976D2;
+  --b500: #1976D2;
+  --b300: #90CAF9;
+  --b100: #BBDEFB;
+  --b50: #E3F2FD;
+
+  --ink900: #0F1B2D;
+  --ink700: #33425C;
+  --ink600: #4A5B75;
+  --ink400: #94A3BB;
+  --ink200: #DCE4F2;
+  --ink100: #EAF0FB;
+
+  /* The only colour on the site that is not blue or ink.
+     Added with the enquiry forms: until they posted somewhere, nothing on the
+     public side had ever had to tell a visitor that a field was refused. The
+     values are the panel's `--adm-danger` family exactly, so a validation
+     message reads the same on both sides of the app.
+     6.57:1 on white and 6.4:1 on `--card-tint`, so it clears AA for the small
+     bold text `FieldError` renders it as. Checked by hand rather than added to
+     `scripts/check-contrast.mjs`: that gate's token table is the old
+     indigo/teal spec, and a pair asserted there would be measured against a
+     canvas this site does not use. */
+  --danger: #B42318;
+  --danger-bg: #FEF3F2;
+  --danger-line: #FECDCA;
+
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+  body {
+    margin: 0;
+    background-color: var(--canvas);
+    color: var(--ink600);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  h1, h2, h3, h4 {
+    margin: 0;
+    color: var(--ink900);
+    font-weight: 700;
+    text-wrap: balance;
+  }
+}
+
+/* Pure Blue Utility Classes */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  padding: 6px 14px;
+  border-radius: var(--radius-full);
+  background: var(--b50);
+  color: var(--b900);
+  text-transform: uppercase;
+}
+.pill::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: var(--radius-full);
+  background: var(--b700);
+}
+.pill.plain::before {
+  display: none;
+}
+.pill.inv {
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+}
+.pill.inv::before {
+  background: var(--b100);
+}
+
+.hl-text {
+  color: var(--b700);
+}
+
+/* Composition Strip Element (Sans on Tinted Fill) */
+.comp {
+  background: var(--b50);
+  color: var(--b900);
+  border-radius: var(--radius-sm);
+  padding: 8px 12px;
+  font-size: 14.5px;
+  font-weight: 500;
+  line-height: 1.45;
+  font-family: var(--font-sans);
+}
+
+/* Card hover animation */
+.card-lift {
+  transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.card-lift:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-hover);
+}
+
+/* Text link with arrow */
+.tlink {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--b900);
+  font-size: 14.5px;
+  font-weight: 700;
+  transition: color 0.18s ease;
+}
+.tlink:hover {
+  color: var(--b700);
+}
+.tlink svg {
+  transition: transform 0.2s ease;
+}
+.tlink:hover svg {
+  transform: translateX(4px);
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Horizontal chip and card rails scroll without a visible scrollbar. Used by
+   the catalogue filter bar, which would otherwise show a native one. */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* A `type="search"` field gets a clear button of the browser's own in Chrome,
+   Edge and Safari. In the search overlay that lands immediately left of the
+   round "Close search" button, so typing put two crosses side by side with
+   different meanings. The close button is the one the dialog needs, so the
+   native one is dropped. Firefox draws nothing here. */
+.search-field::-webkit-search-cancel-button,
+.search-field::-webkit-search-decoration {
+  -webkit-appearance: none;
+  appearance: none;
+  display: none;
+}
+
+/* Motion floor. Every JS-driven effect also has its own reduced-motion path
+   (Hero autoplay, cart badge pulse) — this covers the CSS-driven ones. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .card-lift:hover {
+    transform: none;
+  }
+}
+
+/* Portfolio demo: a small tab on the right edge that opens the admin panel's design. */
+.demo-edge-tab {
+  position: fixed;
+  right: 0;
+  top: 50%;
+  translate: 0 -50%;
+  z-index: 40;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 0 12px 0 13px;
+  border-radius: 12px 0 0 12px;
+  background: var(--color-brand-deep);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+  box-shadow: -4px 6px 18px rgb(5 26 59 / 0.18);
+  animation: demo-edge-in 0.5s 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  transition: padding 0.18s ease, background-color 0.18s ease;
+}
+.demo-edge-tab:hover {
+  background: var(--color-brand-primary);
+  padding-right: 18px;
+}
+.demo-edge-tab:focus-visible {
+  outline: 3px solid var(--color-brand-accent);
+  outline-offset: 2px;
+}
+@keyframes demo-edge-in {
+  from { transform: translateX(100%); }
+  to { transform: none; }
+}
+/* Phones: a slim vertical tab, so it never sits over a headline. */
+@media (max-width: 767px) {
+  .demo-edge-tab {
+    writing-mode: vertical-rl;
+    rotate: 180deg;
+    border-radius: 0 10px 10px 0;
+    min-height: 0;
+    min-width: 34px;
+    padding: 14px 0;
+    justify-content: center;
+    font-size: 12px;
+  }
+  .demo-edge-tab svg { rotate: 90deg; }
+  .demo-edge-tab:hover { padding-right: 0; }
+  @keyframes demo-edge-in {
+    from { transform: translateX(-100%); }
+    to { transform: none; }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .demo-edge-tab { animation: none; transition: none; }
+}
+@media print {
+  .demo-edge-tab { display: none; }
+}
